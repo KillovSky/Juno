@@ -1,6 +1,7 @@
 package juno;
 
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.concurrent.Executors;
 import juno.commands.Commands;
 import juno.iris.AuthException;
@@ -19,6 +20,11 @@ public final class Main {
         }
         var client = new IrisClient(config, Path.of("settings/endpoints.json"));
         var commands = new Commands(client, config);
+
+        if (config.updateIntervalSeconds() > 0) {
+            var interval = Duration.ofSeconds(config.updateIntervalSeconds());
+            Thread.ofVirtual().start(() -> UpdateChecker.watch(interval));
+        }
 
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             new EventStream(client, config).listen(message -> {

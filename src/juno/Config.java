@@ -16,13 +16,15 @@ public record Config(
         List<String> owners,
         boolean unknownReply,
         boolean fromMe,
-        Json permissions) {
+        Json permissions,
+        long updateIntervalSeconds) {
 
     public static Config load(Path path) throws IOException {
         var content = Files.readString(path);
         var data = Json.parse(content.startsWith("\uFEFF") ? content.substring(1) : content);
         var iris = data.get("iris");
         var commands = data.get("commands");
+        var interval = data.get("updates").get("intervalSeconds");
         return new Config(
                 setting("IRIS_URL", iris.get("url")).replaceAll("/+$", ""),
                 setting("IRIS_USERNAME", iris.get("username")),
@@ -32,7 +34,8 @@ public record Config(
                 commands.get("owners").asStrings(),
                 commands.get("unknownReply").asBoolean(),
                 commands.get("fromMe").asBoolean(),
-                data.get("permissions"));
+                data.get("permissions"),
+                interval.isNull() ? 3600 : Long.parseLong(interval.asString()));
     }
 
     public boolean allows(String permission) {

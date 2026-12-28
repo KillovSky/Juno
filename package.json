@@ -1,0 +1,43 @@
+{
+  "name": "juno",
+  "version": "1.1.0",
+  "build_date": "28-12-2026",
+  "private": true,
+  "description": "Plugin em Java para a Iris 2.0: recebe mensagens por Socket.IO e usa os recursos da Iris pela API REST.",
+  "main": "src/juno/Main.java",
+  "scripts": {
+    "start": "java -Dfile.encoding=UTF-8 -jar out/juno.jar",
+    "setup": "./build.sh"
+  },
+  "author": "KillovSky",
+  "documentation": "https://github.com/KillovSky/Juno/tree/main/docs",
+  "homepage": "https://github.com/KillovSky/Juno",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KillovSky/Juno.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KillovSky/Juno/issues"
+  },
+  "social": {
+    "github": "https://github.com/KillovSky",
+    "npm": "https://npmjs.com/~killovsky",
+    "other": "https://linktr.ee/killovsky"
+  },
+  "license": "MIT",
+  "dependencies": {},
+  "funding": [
+    {
+      "type": "kofi",
+      "url": "http://ko-fi.com/killovsky"
+    },
+    {
+      "type": "others",
+      "url": "https://linktr.ee/killovsky"
+    }
+  ],
+  "devDependencies": {},
+  "directories": {
+    "doc": "docs"
+  }
+}

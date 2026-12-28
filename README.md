@@ -55,6 +55,7 @@ Ações, parâmetros e configuração: [docs/PARAMETROS.md](docs/PARAMETROS.md).
 ```
 src/juno/Main.java      ponto de entrada
 src/juno/Config.java    configuração
+src/juno/UpdateChecker.java verificação de versão
 src/juno/iris/          cliente REST, eventos Socket.IO e mensagem
 src/juno/commands/      registro e comandos
 src/juno/json/          leitor e escritor de JSON
